@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dafood | Bientôt chez vous au Bénin 🇧🇯</title>
+    <!-- Google Fonts: Poppins pour la modernité -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS pour la rapidité de style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #FFB800; /* Jaune Saffron */
+            --secondary: #064E3B; /* Vert Profond */
+            --accent: #E11D48; /* Rouge Piment */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animation de fond dégradé */
+        .bg-gradient-animate {
+            background: linear-gradient(-45deg, #064E3B, #0a7a5c, #FFB800, #f59e0b);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Effet de verre (Glassmorphism) */
+        .glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Animation d'apparition */
+        .fade-in {
+            animation: fadeIn 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Bouton vibrant pour attirer l'œil */
+        .btn-pulse {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+
+        .food-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        /* Scrollbar masquée pour un look app-like */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-animate min-h-screen flex items-center justify-center p-4">
+
+    <!-- Container Principal -->
+    <div class="glass max-w-2xl w-full rounded-[2.5rem] shadow-2xl overflow-hidden fade-in p-8 md:p-12 relative">
+        
+        <!-- Badge Local -->
+        <div class="absolute top-6 right-8 bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+            <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+            100% BÉNINOIS 🇧🇯
+        </div>
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-5xl font-extrabold tracking-tighter text-gray-900 mb-2">
+                DA<span class="text-yellow-500">FOOD</span>
+            </h1>
+            <div class="h-1 w-20 bg-yellow-500 mx-auto rounded-full"></div>
+            <p class="mt-6 text-lg text-gray-600 font-light leading-relaxed">
+                Le goût authentique du Bénin arrive dans votre poche. <br>
+                <span class="font-semibold text-green-800 italic">"Gbo dji, nou doun dji !"</span>
+            </p>
+        </header>
+
+        <!-- Compte à Rebours (Optionnel) -->
+        <div class="grid grid-cols-4 gap-2 mb-10 text-center">
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100">
+                <span id="days" class="block text-2xl font-bold text-green-800">00</span>
+                <span class="text-[10px] uppercase text-gray-400">Jours</span>
+            </div>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100">
+                <span id="hours" class="block text-2xl font-bold text-green-800">00</span>
+                <span class="text-[10px] uppercase text-gray-400">Heures</span>
+            </div>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100">
+                <span id="minutes" class="block text-2xl font-bold text-green-800">00</span>
+                <span class="text-[10px] uppercase text-gray-400">Mins</span>
+            </div>
+            <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100">
+                <span id="seconds" class="block text-2xl font-bold text-green-800">00</span>
+                <span class="text-[10px] uppercase text-gray-400">Secs</span>
+            </div>
+        </div>
+
+        <!-- Section Lead Gen -->
+        <div class="space-y-6">
+            <div class="text-center">
+                <p class="text-gray-800 font-medium mb-4">Inscrivez-vous pour ne rie rater !</p>
+                <div class="flex flex-col md:flex-row gap-3">
+                    <input 
+                        id="whatsapp-input"
+                        type="tel" 
+                        placeholder="Votre numéro WhatsApp (+229...)" 
+                        class="flex-1 px-6 py-4 rounded-2xl border-2 border-gray-100 focus:border-yellow-400 outline-none transition-all text-center md:text-left bg-white/50"
+                    >
+                    <button 
+                        onclick="handleNotify()"
+                        class="bg-green-700 hover:bg-green-800 text-white font-bold px-8 py-4 rounded-2xl transition-all transform active:scale-95 btn-pulse"
+                    >
+                        GO !
+                    </button>
+                </div>
+                <p id="msg-box" class="mt-4 text-sm font-medium transition-opacity opacity-0"></p>
+            </div>
+        </div>
+
+        <!-- Social Proof & Icons -->
+        <div class="mt-12 flex justify-center gap-8 text-gray-400">
+            <div class="flex flex-col items-center">
+                <span class="food-icon">🍲</span>
+                <span class="text-[10px] mt-2 font-bold uppercase tracking-widest">Tradition</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="food-icon">⚡</span>
+                <span class="text-[10px] mt-2 font-bold uppercase tracking-widest">Rapidité</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <span class="food-icon">🛵</span>
+                <span class="text-[10px] mt-2 font-bold uppercase tracking-widest">Livraison</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-gray-400 text-xs">
+            <p>© 2026 Dafood Bénin. Tous droits réservés.</p>
+            <p class="mt-1">Cotonou - Calavi - Porto-Novo</p>
+        </footer>
+    </div>
+
+    <!-- Script pour le compte à rebours et la logique -->
+    <script>
+        // Définir la date de fin (30 jours à partir d'aujourd'hui pour l'exemple)
+        const countdownDate = new Date().getTime() + (30 * 24 * 60 * 60 * 1000);
+
+        const updateCountdown = () => {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        };
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Gestion de l'inscription
+        function handleNotify() {
+            const input = document.getElementById('whatsapp-input');
+            const msgBox = document.getElementById('msg-box');
+            
+            if (input.value.length < 10) {
+                msgBox.innerText = "❌ Veuillez entrer un numéro valide";
+                msgBox.className = "mt-4 text-sm font-medium text-red-600 opacity-100";
+                return;
+            }
+
+            // Simuler l'enregistrement
+            input.disabled = true;
+            msgBox.innerText = "✅ C'est noté ! On se voit à l'ouverture.";
+            msgBox.className = "mt-4 text-sm font-medium text-green-700 opacity-100";
+            
+            // On peut rediriger vers WhatsApp pour engager le client
+            setTimeout(() => {
+                const text = encodeURIComponent("Salut Dafood ! Je viens de m'inscrire. J'ai hâte de commander ! 🇧🇯");
+                window.location.href = `https://wa.me/2290153538533?text=${text}`;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
